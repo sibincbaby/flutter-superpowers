@@ -29,7 +29,12 @@ grep "^version:" pubspec.yaml
 
 Parse `MAJOR.MINOR.PATCH+BUILD`. Increment according to user's choice. Increment BUILD by 1 always.
 
-Example: `1.2.3+7` + minor → `1.3.0+8`
+Examples:
+- patch: `1.2.3+7` → `1.2.4+8`
+- minor: `1.2.3+7` → `1.3.0+8`
+- major: `1.2.3+7` → `2.0.0+8`
+
+If `pubspec.yaml` has no `+BUILD` suffix (e.g. `version: 1.0.0`), treat it as `+0` — the new version becomes `1.0.0+1`, `1.1.0+1`, etc.
 
 ## Step 3: Update pubspec.yaml
 
@@ -47,8 +52,14 @@ grep "^version:" pubspec.yaml
 
 Get commit log since last tag:
 ```bash
-git log $(git describe --tags --abbrev=0)..HEAD --oneline --no-merges
+# If prior tags exist:
+git log $(git describe --tags --abbrev=0 2>/dev/null)..HEAD --oneline --no-merges
+
+# If no prior tags (first release), use:
+git log --oneline --no-merges
 ```
+
+Check if prior tags exist first: `git tag --list`. If empty, this is the first release — use `git log --oneline --no-merges` to capture all commits.
 
 Move the `## [Unreleased]` section to `## [X.Y.Z] - YYYY-MM-DD` using today's date. Populate with the commit log, grouped by type (feat, fix, chore, docs).
 
@@ -62,9 +73,9 @@ Example result:
 
 ### Fixed
 - fix: token refresh on 401
-
-## [Unreleased]
 ```
+
+Group commits that have no conventional prefix (feat/fix/chore/docs) under a `### Other` heading. Omit `chore:` commits from the user-visible sections — they are not relevant to end users.
 
 ## Step 5: Commit
 
@@ -81,7 +92,12 @@ Run a local release build to confirm it compiles before tagging:
 flutter build apk --release
 ```
 
-If this fails: STOP. Do not tag. Fix the build error first, amend the commit, then continue.
+If this fails: STOP. Do not tag. Fix the build error, then commit the fix separately:
+```bash
+git add -A
+git commit -m "fix: resolve build error before release"
+```
+Do not amend the version bump commit — keep the release history clean.
 
 Expected: `Built build/app/outputs/flutter-apk/app-release.apk`
 
