@@ -73,7 +73,7 @@ Agent:
     Produce a structured synthesis:
 
     ## What Exists
-    List existing solutions with honest assessment. Is this space crowded? Is there a dominant player?
+    List existing solutions with honest assessment. Is this space crowded? Is there a dominant player? Include a URL for each app, repo, or project listed.
 
     ## What's Unique
     What does the user's idea offer that existing solutions don't? Be specific — not "better UX" but "offline-first with conflict resolution that competitors lack".
@@ -131,7 +131,7 @@ Present each section as 3–5 bullet points. Keep each bullet to one sentence. C
 **Idea Research Report**
 
 **What already exists:**
-[from synthesis]
+[from synthesis — include URL for each item]
 
 **What's unique about your idea:**
 [from synthesis]
@@ -142,11 +142,11 @@ Present each section as 3–5 bullet points. Keep each bullet to one sentence. C
 **Technical feasibility:**
 [preserve exact category headers from Step 5 — use all six]:
 - ACHIEVABLE in Flutter: ...
+- REQUIRES BACKEND SERVICE: ...
+- REQUIRES THIRD-PARTY API: ...
 - REQUIRES NATIVE CODE: ...
 - NOT POSSIBLE on iOS: ...
 - NOT POSSIBLE on Android: ...
-- REQUIRES BACKEND SERVICE: ...
-- REQUIRES THIRD-PARTY API: ...
 [omit any category where nothing applies]
 
 **Key Flutter packages available:**
