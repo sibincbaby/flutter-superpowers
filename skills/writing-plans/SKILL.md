@@ -64,6 +64,16 @@ Key principle: TDD cycles happen WITHIN tasks, not as separate tasks. A task is 
 2. Does it touch more than one concern? (if yes → too big)
 3. Would it get its own commit? (if no → merge with adjacent task)
 
+## Model Routing (Flutter Projects)
+
+For Flutter projects, the plan-writing agent MUST be dispatched as:
+
+```
+model: opus
+```
+
+Opus writes the plan. The coordinator (this session) reviews it. Sonnet 4.6 implements tasks from the plan.
+
 ## Plan Document Header
 
 **Every plan MUST start with this header:**
@@ -90,6 +100,29 @@ If the plan schedules questions for the user (a DECIDE list, an AskUserQuestion 
 - Cite why it is still open despite the header decisions. If a recorded decision answers it, answer from the record — do not re-ask.
 - Carry the facts needed to answer it in the option descriptions: name the artifact AND its role/state (e.g. "stale GitHub mirror, last push 2026-03-25 — separate from your local-tools dev home"), and state what does NOT change under each option.
 - Recommend nothing that contradicts a recorded decision. That is a plan failure (same severity as No Placeholders).
+
+## Flutter Plan Header Extension
+
+For Flutter projects, append this block immediately after the standard header:
+
+```markdown
+**Flutter SDK:** >=3.x.x (confirm from research agent output)
+**Dart SDK:** >=3.x.x
+**Target platforms:** Android (minSdk [N]), iOS ([N].0+)
+**Key packages:** (versions from flutter-research-agent — never from training data)
+  - riverpod: [version]
+  - go_router: [version]
+  - [other packages as needed]
+**Code generation:** `flutter pub run build_runner build --delete-conflicting-outputs`
+**Platform notes:**
+  - Android: [any AndroidManifest permissions, minSdk requirements]
+  - iOS: [any Info.plist keys, entitlements, deployment target]
+```
+
+Each task in a Flutter plan must also specify:
+- Whether `build_runner` must run after this task
+- Any `pubspec.yaml` dependency additions with exact pinned versions from research
+- Platform-specific file changes (AndroidManifest.xml, Info.plist)
 
 ## Task Structure
 
