@@ -297,6 +297,11 @@ jobs:
       - name: Generate code
         run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build apk --release
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4  # verify: https://github.com/actions/upload-artifact/releases
+        with:
+          name: release-apk
+          path: build/app/outputs/flutter-apk/app-release.apk
 
   create-release:
     needs: [build-android]
@@ -305,9 +310,15 @@ jobs:
       contents: write
     steps:
       - uses: actions/checkout@v4  # verify: https://github.com/actions/checkout/releases
+      - name: Download APK artifact
+        uses: actions/download-artifact@v4  # verify: https://github.com/actions/download-artifact/releases
+        with:
+          name: release-apk
+          path: artifacts/
       - uses: softprops/action-gh-release@v2  # verify: https://github.com/softprops/action-gh-release/releases
         with:
           generate_release_notes: true
+          files: artifacts/app-release.apk
 ```
 
 Create `.github/pull_request_template.md`:
@@ -507,7 +518,7 @@ Create `README.md`:
 
 ```bash
 flutter pub get
-flutter pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 cp .env.example .env  # fill in values
 flutter run
 ```
@@ -763,7 +774,7 @@ Create `store/ios/listing.md`:
 
 ```bash
 flutter pub get
-flutter pub run build_runner build --delete-conflicting-outputs
+dart run build_runner build --delete-conflicting-outputs
 # Scan for unfilled placeholders
 grep -rn '\[.*\]' lib/ integration_test/ README.md pubspec.yaml 2>/dev/null | grep -v '\.g\.dart' && echo "WARNING: unfilled placeholders found — fill them before committing" || echo "No unfilled placeholders"
 git add -A
