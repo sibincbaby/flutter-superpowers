@@ -8,7 +8,9 @@ description: Use when a user describes a new app idea, feature idea, or project 
 Ground every new idea in reality. Before any architecture discussion, understand what already exists, what's unique, and what's technically impossible.
 
 <HARD-GATE>
-Do NOT invoke brainstorming until you have presented the feasibility report to the user and they have acknowledged it.
+Do NOT invoke brainstorming until you have presented the feasibility report and received user confirmation.
+Do NOT make architectural suggestions, technology recommendations, or package choices inline — not even as observations.
+All technical opinions belong in the Step 4 synthesis and Step 5 feasibility report, not in the coordinator's own responses.
 </HARD-GATE>
 
 ## Step 1: Idea Intake
@@ -20,6 +22,8 @@ Ask the user ONE question:
 Wait for their answer. Capture it as the **core problem statement**.
 
 ## Step 2: Market Research Agent
+
+Before dispatching: extract 2–4 noun phrases from the core problem statement that represent the domain and user action (e.g., 'task management', 'offline sync', 'team collaboration'). Use these as `[keywords]` in all search queries below.
 
 Dispatch a research sub-agent (model: sonnet) with WebSearch access:
 
@@ -99,6 +103,12 @@ Agent:
     **ACHIEVABLE in Flutter:**
     - [capability]: how, any relevant packages from research
 
+    **REQUIRES BACKEND SERVICE:**
+    - [capability]: why client-side is insufficient
+
+    **REQUIRES THIRD-PARTY API (not free):**
+    - [capability]: which API, approximate cost model
+
     **REQUIRES NATIVE CODE (platform channel):**
     - [capability]: why Flutter alone is insufficient, estimated complexity (low/medium/high)
 
@@ -108,18 +118,14 @@ Agent:
     **NOT POSSIBLE on Android due to OS restrictions:**
     - [capability]: exact restriction
 
-    **REQUIRES BACKEND SERVICE:**
-    - [capability]: why client-side is insufficient
-
-    **REQUIRES THIRD-PARTY API (not free):**
-    - [capability]: which API, approximate cost model
-
     Be specific. Vague statements like "may have limitations" are not acceptable.
 ```
 
 ## Step 6: Present Report to User
 
 Present the combined synthesis and feasibility report to the user in this format:
+
+Present each section as 3–5 bullet points. Keep each bullet to one sentence. Compress from the full Opus output — do not paste it verbatim.
 
 ---
 **Idea Research Report**
@@ -134,7 +140,14 @@ Present the combined synthesis and feasibility report to the user in this format
 [from synthesis]
 
 **Technical feasibility:**
-[from feasibility report — use clear ACHIEVABLE / NATIVE REQUIRED / NOT POSSIBLE labels]
+[preserve exact category headers from Step 5 — use all six]:
+- ACHIEVABLE in Flutter: ...
+- REQUIRES NATIVE CODE: ...
+- NOT POSSIBLE on iOS: ...
+- NOT POSSIBLE on Android: ...
+- REQUIRES BACKEND SERVICE: ...
+- REQUIRES THIRD-PARTY API: ...
+[omit any category where nothing applies]
 
 **Key Flutter packages available:**
 [from package research]
@@ -143,6 +156,6 @@ Present the combined synthesis and feasibility report to the user in this format
 
 Then ask:
 
-> "Does this match your understanding? Any surprises? Ready to move into architecture planning?"
+> "Any surprises in this report — and are you ready to move into architecture planning?"
 
 Wait for confirmation before invoking the `brainstorming` skill.
