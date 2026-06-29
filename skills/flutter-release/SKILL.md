@@ -1,0 +1,127 @@
+---
+name: flutter-release
+description: Use when cutting a release. Handles version bump, changelog, signed build verification, git tag, and push.
+---
+
+# Flutter Release
+
+<HARD-GATE>
+Only run this on the `dev` branch after all features for the release are merged. Confirm with the user before pushing the tag.
+</HARD-GATE>
+
+## Step 1: Confirm Release Type
+
+Ask the user:
+
+> "What kind of release is this?"
+> - **Patch** (x.y.Z) — bug fixes only
+> - **Minor** (x.Y.0) — new features, backwards compatible
+> - **Major** (X.0.0) — breaking changes for users
+
+Wait for answer.
+
+## Step 2: Calculate New Version
+
+Read current version from `pubspec.yaml`:
+```bash
+grep "^version:" pubspec.yaml
+```
+
+Parse `MAJOR.MINOR.PATCH+BUILD`. Increment according to user's choice. Increment BUILD by 1 always.
+
+Example: `1.2.3+7` + minor → `1.3.0+8`
+
+## Step 3: Update pubspec.yaml
+
+Edit `pubspec.yaml` — replace the version line:
+```
+version: [NEW_VERSION]+[NEW_BUILD]
+```
+
+Verify:
+```bash
+grep "^version:" pubspec.yaml
+```
+
+## Step 4: Update CHANGELOG.md
+
+Get commit log since last tag:
+```bash
+git log $(git describe --tags --abbrev=0)..HEAD --oneline --no-merges
+```
+
+Move the `## [Unreleased]` section to `## [X.Y.Z] - YYYY-MM-DD` using today's date. Populate with the commit log, grouped by type (feat, fix, chore, docs).
+
+Example result:
+```markdown
+## [1.3.0] - 2026-06-30
+
+### Added
+- feat: offline mode for task list
+- feat: push notification support
+
+### Fixed
+- fix: token refresh on 401
+
+## [Unreleased]
+```
+
+## Step 5: Commit
+
+```bash
+git add pubspec.yaml CHANGELOG.md
+git commit -m "chore(release): bump version to [NEW_VERSION]"
+```
+
+## Step 6: Build Verification
+
+Run a local release build to confirm it compiles before tagging:
+
+```bash
+flutter build apk --release
+```
+
+If this fails: STOP. Do not tag. Fix the build error first, amend the commit, then continue.
+
+Expected: `Built build/app/outputs/flutter-apk/app-release.apk`
+
+## Step 7: Create Annotated Tag
+
+```bash
+git tag -a v[NEW_VERSION] -m "Release [NEW_VERSION]"
+```
+
+Verify:
+```bash
+git describe --tags
+```
+Expected: `v[NEW_VERSION]`
+
+## Step 8: Push
+
+Show the user what will be pushed and ask for confirmation:
+
+> "About to push commit and tag `v[NEW_VERSION]` to origin. This will trigger the GitHub Actions release workflow which builds a signed APK and creates a GitHub Release. Proceed?"
+
+After confirmation:
+```bash
+git push origin dev
+git push origin v[NEW_VERSION]
+```
+
+## Step 9: Start Next Cycle
+
+Add new Unreleased section at the top of CHANGELOG.md:
+```markdown
+## [Unreleased]
+
+## [X.Y.Z] - YYYY-MM-DD
+...
+```
+
+Commit:
+```bash
+git add CHANGELOG.md
+git commit -m "chore: start next development cycle"
+git push origin dev
+```
