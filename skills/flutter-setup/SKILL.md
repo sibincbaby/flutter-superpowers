@@ -202,8 +202,8 @@ version: 1.0.0+1
 publish_to: none
 
 environment:
-  sdk: '>=3.3.0 <4.0.0'
-  flutter: '>=3.19.0'
+  sdk: '[Dart SDK constraint — confirm from flutter-research-agent output]'
+  flutter: '[Flutter SDK minimum — confirm from flutter-research-agent output]'
 
 dependencies:
   flutter:
@@ -258,16 +258,18 @@ jobs:
   analyze-and-test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4  # verify: https://github.com/actions/checkout/releases
+      - uses: subosito/flutter-action@v2  # verify: https://github.com/subosito/flutter-action/releases
         with:
           channel: stable
           cache: true
       - run: flutter pub get
       - run: dart format --set-exit-if-changed .
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter analyze --fatal-infos
       - run: flutter test --coverage
-      - uses: codecov/codecov-action@v4
+      - uses: codecov/codecov-action@v4  # verify: https://github.com/codecov/codecov-action/releases
         with:
           files: coverage/lcov.info
 ```
@@ -286,12 +288,14 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2
+      - uses: actions/checkout@v4  # verify: https://github.com/actions/checkout/releases
+      - uses: subosito/flutter-action@v2  # verify: https://github.com/subosito/flutter-action/releases
         with:
           channel: stable
           cache: true
       - run: flutter pub get
+      - name: Generate code
+        run: dart run build_runner build --delete-conflicting-outputs
       - run: flutter build apk --release
 
   create-release:
@@ -300,8 +304,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: softprops/action-gh-release@v2
+      - uses: actions/checkout@v4  # verify: https://github.com/actions/checkout/releases
+      - uses: softprops/action-gh-release@v2  # verify: https://github.com/softprops/action-gh-release/releases
         with:
           generate_release_notes: true
 ```
@@ -665,6 +669,13 @@ Use `go_router` for all navigation.
 
 Ask user: MIT, Apache 2.0, or proprietary licence?
 
+If **Apache 2.0**, create `LICENSE` using the standard Apache 2.0 licence text from https://www.apache.org/licenses/LICENSE-2.0.txt. Add a `NOTICE` file listing copyright holders and any required attributions if your project modifies third-party Apache-licensed code.
+
+If **proprietary**, create `LICENSE` with:
+```
+Copyright [Year] [Name]. All rights reserved. Unauthorized copying, distribution, or modification is prohibited.
+```
+
 If **MIT**, create `LICENSE`:
 ```
 MIT License
@@ -753,9 +764,13 @@ Create `store/ios/listing.md`:
 ```bash
 flutter pub get
 flutter pub run build_runner build --delete-conflicting-outputs
+# Scan for unfilled placeholders
+grep -rn '\[.*\]' lib/ integration_test/ README.md pubspec.yaml 2>/dev/null | grep -v '\.g\.dart' && echo "WARNING: unfilled placeholders found — fill them before committing" || echo "No unfilled placeholders"
 git add -A
 git commit -m "chore: initial project setup"
 ```
+
+If any placeholders are reported, fill them before proceeding to the commit step.
 
 Verify CI config is valid:
 ```bash
