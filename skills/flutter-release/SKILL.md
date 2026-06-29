@@ -36,6 +36,10 @@ Examples:
 
 If `pubspec.yaml` has no `+BUILD` suffix (e.g. `version: 1.0.0`), treat it as `+0` — the new version becomes `1.0.0+1`, `1.1.0+1`, etc.
 
+Keep track of two distinct values:
+- **`MAJOR.MINOR.PATCH`** — the semver prefix (e.g. `1.2.4`). Used for git tags and CHANGELOG headers.
+- **`MAJOR.MINOR.PATCH+BUILD_NUMBER`** — the full Flutter version string (e.g. `1.2.4+8`). Used only in `pubspec.yaml`.
+
 ## Step 3: Update pubspec.yaml
 
 Edit `pubspec.yaml` — replace the version line:
@@ -104,25 +108,27 @@ Expected: `Built build/app/outputs/flutter-apk/app-release.apk`
 ## Step 7: Create Annotated Tag
 
 ```bash
-git tag -a v[NEW_VERSION] -m "Release [NEW_VERSION]"
+git tag -a v[MAJOR.MINOR.PATCH] -m "Release [MAJOR.MINOR.PATCH]"
 ```
+
+Note: The build number (`+BUILD`) is Flutter-internal only — git tags use the bare semver string (e.g. `v1.2.4`, not `v1.2.4+8`).
 
 Verify:
 ```bash
 git describe --tags
 ```
-Expected: `v[NEW_VERSION]`
+Expected: `v[MAJOR.MINOR.PATCH]`
 
 ## Step 8: Push
 
 Show the user what will be pushed and ask for confirmation:
 
-> "About to push commit and tag `v[NEW_VERSION]` to origin. This will trigger the GitHub Actions release workflow which builds a signed APK and creates a GitHub Release. Proceed?"
+> "About to push commit and tag `v[MAJOR.MINOR.PATCH]` to origin. This will trigger the GitHub Actions release workflow which builds a signed APK and creates a GitHub Release. Proceed?"
 
 After confirmation:
 ```bash
 git push origin dev
-git push origin v[NEW_VERSION]
+git push origin v[MAJOR.MINOR.PATCH]
 ```
 
 ## Step 9: Start Next Cycle
