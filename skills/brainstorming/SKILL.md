@@ -67,6 +67,36 @@ digraph brainstorming {
 
 **The terminal state is invoking writing-plans.** Do NOT invoke frontend-design, mcp-builder, or any other implementation skill. The ONLY skill you invoke after brainstorming is writing-plans.
 
+## Flutter Research Step
+
+**This section applies to Flutter projects only.** If the project is not a Flutter project, skip to "The Process" below.
+
+Before asking any clarifying questions about a Flutter project:
+
+**For existing projects:**
+1. Read `pubspec.yaml` — note current dependencies, SDK constraints, and existing architecture choices
+2. Identify packages that may need upgrading or replacing
+
+**For new projects:**
+1. Ask: "What platforms are you targeting?" (Android / iOS / both)
+2. Ask: "What is the minimum OS version you need to support?"
+
+Then dispatch a research sub-agent (`model: sonnet`) using the prompt at `skills/shared/flutter-research-agent.md` with the package categories relevant to the feature being planned.
+
+**Ground rule:** No package recommendation may be made from training data alone. Every package suggestion must come from the research agent's output — with version, pub points, and last publish date confirmed.
+
+Pass the research output to all planning agents as context.
+
+## Model Routing (Flutter Projects)
+
+All brainstorming planning agents for Flutter projects MUST use:
+
+```
+model: opus
+```
+
+This applies to: approach proposal agents, architecture synthesis agents, design review agents. The research agent uses `model: sonnet` (fast lookup, not reasoning-heavy).
+
 ## The Process
 
 **Understanding the idea:**
