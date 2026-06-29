@@ -23,3 +23,29 @@ Task tool (general-purpose):
 - Did this implementation create new files that are already large, or significantly grow existing files? (Don't flag pre-existing file sizes — focus on what this change contributed.)
 
 **Code reviewer returns:** Strengths, Issues (Critical/Important/Minor), Assessment
+
+## Flutter-Specific Quality Checks
+
+In addition to standard quality concerns, check:
+
+**Widget rebuilds:**
+- Is `StatefulWidget` used where `ConsumerWidget` + Riverpod provider suffices?
+- Are `const` constructors used wherever possible?
+- Are large widget trees broken into smaller `ConsumerWidget`s at natural re-render boundaries?
+
+**Riverpod scope:**
+- Are providers scoped correctly — feature-scoped providers not leaked globally?
+- Is `ref.watch` used for reactive values, `ref.read` only in callbacks/actions?
+- Are `AutoDisposeProvider`s used for providers that should clean up when not listened?
+
+**Async correctness:**
+- No `async` in `initState` — use `ref.listen` or post-frame callback
+- No unawaited `Future`s — all `Future`s either `await`ed or explicitly `.ignore()`d with a comment
+- `AsyncValue` used correctly — `.when()` handles loading, error, data states
+
+**Resource disposal:**
+- `TextEditingController`, `AnimationController`, `StreamSubscription` — all disposed in `dispose()` or via Riverpod `ref.onDispose`
+
+**Platform isolation:**
+- Platform-specific code (`dart:io` Platform checks, method channels) is behind `if (Platform.isAndroid)` — never assumed
+- No hardcoded pixel values for platform-specific UI elements — use `MediaQuery` or `SafeArea`

@@ -126,3 +126,28 @@ Task tool (general-purpose):
     Use BLOCKED if you cannot complete the task. Use NEEDS_CONTEXT if you need
     information that wasn't provided. Never silently produce work you're unsure about.
 ```
+
+## Flutter Requirements (apply to all Flutter tasks)
+
+After completing implementation:
+
+1. Run `flutter analyze` — zero warnings required. Fix all warnings before reporting DONE.
+   ```bash
+   flutter analyze
+   ```
+   Expected: `No issues found!`
+
+2. Run `flutter test` — all tests must pass.
+   ```bash
+   flutter test
+   ```
+
+3. If task added or modified any `@riverpod` annotated class or method, run:
+   ```bash
+   flutter pub run build_runner build --delete-conflicting-outputs
+   ```
+   Then re-run `flutter analyze` and `flutter test`.
+
+4. Do not pass `BuildContext` into non-widget classes (repositories, services, notifiers).
+
+5. Riverpod providers must be scoped to the narrowest correct scope — do not use global providers for feature-local state.
