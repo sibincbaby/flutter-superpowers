@@ -66,13 +66,17 @@ Key principle: TDD cycles happen WITHIN tasks, not as separate tasks. A task is 
 
 ## Model Routing (Flutter Projects)
 
-For Flutter projects, the plan-writing agent MUST be dispatched as:
+For Flutter projects, the agent that writes the implementation plan MUST be dispatched with `model: opus`.
+
+This means: when `brainstorming` or a coordinator invokes plan writing for a Flutter project, use the Agent tool with an explicit model override:
 
 ```
-model: opus
+Agent tool:
+  model: opus
+  prompt: [full writing-plans instructions + spec context]
 ```
 
-Opus writes the plan. The coordinator (this session) reviews it. Sonnet 4.6 implements tasks from the plan.
+Sonnet 4.6 (the coordinator session) orchestrates; Opus writes the plan; Sonnet 4.6 sub-agents implement tasks from the plan. Never use the default session model for plan writing on Flutter projects.
 
 ## Plan Document Header
 
@@ -106,9 +110,9 @@ If the plan schedules questions for the user (a DECIDE list, an AskUserQuestion 
 For Flutter projects, append this block immediately after the standard header:
 
 ```markdown
-**Flutter SDK:** >=3.x.x (confirm from research agent output)
-**Dart SDK:** >=3.x.x
-**Target platforms:** Android (minSdk [N]), iOS ([N].0+)
+**Flutter SDK:** [version — confirm from flutter-research-agent output]
+**Dart SDK:** [version — confirm from flutter-research-agent output]
+**Target platforms:** Android (minSdk [integer, e.g. 24]), iOS ([version, e.g. 14].0+)
 **Key packages:** (versions from flutter-research-agent — never from training data)
   - riverpod: [version]
   - go_router: [version]
@@ -119,10 +123,14 @@ For Flutter projects, append this block immediately after the standard header:
   - iOS: [any Info.plist keys, entitlements, deployment target]
 ```
 
-Each task in a Flutter plan must also specify:
-- Whether `build_runner` must run after this task
-- Any `pubspec.yaml` dependency additions with exact pinned versions from research
-- Platform-specific file changes (AndroidManifest.xml, Info.plist)
+Each task in a Flutter plan must include a **Flutter Notes** subsection inside the task's **Steps** section:
+
+```markdown
+**Flutter Notes:**
+- build_runner: [required / not required for this task]
+- pubspec.yaml additions (if any): [package: version — from flutter-research-agent output]
+- Platform changes (if applicable): [AndroidManifest.xml permission / Info.plist key / entitlement — or "none"]
+```
 
 ## Task Structure
 
