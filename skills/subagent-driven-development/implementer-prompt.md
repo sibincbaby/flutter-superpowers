@@ -2,7 +2,9 @@
 
 Use this template when dispatching an implementer subagent.
 
-```
+**Flutter projects:** The prompt below already includes `## Flutter Requirements` at the bottom. No additional appending is needed — it is always included.
+
+````
 Task tool (general-purpose):
   description: "Implement Task N: [task name]"
   prompt: |
@@ -125,29 +127,31 @@ Task tool (general-purpose):
     Use DONE_WITH_CONCERNS if you completed the work but have doubts about correctness.
     Use BLOCKED if you cannot complete the task. Use NEEDS_CONTEXT if you need
     information that wasn't provided. Never silently produce work you're unsure about.
-```
 
-## Flutter Requirements (apply to all Flutter tasks)
+    ## Flutter Requirements (apply to all Flutter tasks)
 
-After completing implementation:
+    After completing implementation:
 
-1. Run `flutter analyze` — zero warnings required. Fix all warnings before reporting DONE.
-   ```bash
-   flutter analyze
-   ```
-   Expected: `No issues found!`
+    1. **Check if code generation is needed.** If this task added, modified, or deleted any `@riverpod`-annotated class or method, OR modified any file that imports `riverpod_annotation`:
 
-2. Run `flutter test` — all tests must pass.
-   ```bash
-   flutter test
-   ```
+       Run build_runner FIRST — before analyze or test:
+       ```bash
+       flutter pub run build_runner build --delete-conflicting-outputs
+       ```
+       Expected: exits without error. If it fails, fix the annotation issue before proceeding.
 
-3. If task added or modified any `@riverpod` annotated class or method, run:
-   ```bash
-   flutter pub run build_runner build --delete-conflicting-outputs
-   ```
-   Then re-run `flutter analyze` and `flutter test`.
+    2. Run `flutter analyze` — zero warnings required. Fix all warnings before reporting DONE.
+       ```bash
+       flutter analyze
+       ```
+       Expected: `No issues found!`
 
-4. Do not pass `BuildContext` into non-widget classes (repositories, services, notifiers).
+    3. Run `flutter test` — all tests must pass.
+       ```bash
+       flutter test
+       ```
 
-5. Riverpod providers must be scoped to the narrowest correct scope — do not use global providers for feature-local state.
+    4. Do not pass `BuildContext` into non-widget classes (repositories, services, notifiers) unless required by a framework pattern such as GoRouter redirect or localization.
+
+    5. Riverpod providers must be scoped to the narrowest correct scope — do not use global providers for feature-local state.
+````

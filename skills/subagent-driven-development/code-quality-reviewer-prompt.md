@@ -29,14 +29,14 @@ Task tool (general-purpose):
 In addition to standard quality concerns, check:
 
 **Widget rebuilds:**
-- Is `StatefulWidget` used where `ConsumerWidget` + Riverpod provider suffices?
+- Is `StatefulWidget` used where `ConsumerWidget` + Riverpod provider suffices? **Only flag when** the widget has no `dispose()` override and manages no local lifecycle resources (AnimationController, FocusNode, TextEditingController, ScrollController). `StatefulWidget` is correct when managing these resources — Riverpod is not a replacement for widget lifecycle.
 - Are `const` constructors used wherever possible?
 - Are large widget trees broken into smaller `ConsumerWidget`s at natural re-render boundaries?
 
 **Riverpod scope:**
 - Are providers scoped correctly — feature-scoped providers not leaked globally?
 - Is `ref.watch` used for reactive values, `ref.read` only in callbacks/actions?
-- Are `AutoDisposeProvider`s used for providers that should clean up when not listened?
+- Are providers that should clean up when not listened using auto-dispose (the default in Riverpod 2.x)? Flag any provider using `ref.keepAlive()` where the keep-alive is not explicitly justified — auto-dispose is correct by default.
 
 **Async correctness:**
 - No `async` in `initState` — use `ref.listen` or post-frame callback

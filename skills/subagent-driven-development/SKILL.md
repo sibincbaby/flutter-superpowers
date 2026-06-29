@@ -93,7 +93,7 @@ When dispatching an implementer subagent:
 2. Parse the metadata JSON and map fields (files, acceptanceCriteria, verifyCommand) to the implementer prompt sections
 3. The implementer should receive ALL structured data — don't make them parse it from prose
 
-## Model Routing (Explicit)
+## Model Assignments
 
 Use these exact model assignments — do not substitute:
 
@@ -103,6 +103,7 @@ Use these exact model assignments — do not substitute:
 | Spec reviewer sub-agent | model: sonnet | Pattern match: did code match the spec? |
 | Code quality reviewer sub-agent | model: opus | Catches subtle anti-patterns requiring deep reasoning |
 | Final reviewer sub-agent | model: opus | Cross-task integration issues require broad context |
+| BLOCKED implementer escalation | opus | Task requires more reasoning than sonnet can provide |
 
 When dispatching via the Agent tool, pass `model: sonnet` or `model: opus` explicitly.
 
