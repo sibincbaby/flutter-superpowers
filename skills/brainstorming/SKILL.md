@@ -65,11 +65,15 @@ digraph brainstorming {
 }
 ```
 
+**Flutter projects:** Before entering the flow at 'Explore project context', complete `## Flutter Research Step` above. The research output feeds into all subsequent planning steps.
+
 **The terminal state is invoking writing-plans.** Do NOT invoke frontend-design, mcp-builder, or any other implementation skill. The ONLY skill you invoke after brainstorming is writing-plans.
 
 ## Flutter Research Step
 
 **This section applies to Flutter projects only.** If the project is not a Flutter project, skip to "The Process" below.
+
+**Ground rule:** No package recommendation may be made from training data alone. Every package suggestion must come from the research agent's output — with version, pub points, and last publish date confirmed.
 
 Before asking any clarifying questions about a Flutter project:
 
@@ -83,19 +87,18 @@ Before asking any clarifying questions about a Flutter project:
 
 Then dispatch a research sub-agent (`model: sonnet`) using the prompt at `skills/shared/flutter-research-agent.md` with the package categories relevant to the feature being planned.
 
-**Ground rule:** No package recommendation may be made from training data alone. Every package suggestion must come from the research agent's output — with version, pub points, and last publish date confirmed.
-
 Pass the research output to all planning agents as context.
+
+Once the research agent returns output, proceed to Checklist step 3 (clarifying questions), passing the research output as context to all subsequent planning agents. Do not ask about package choices separately — those were answered by the research agent.
 
 ## Model Routing (Flutter Projects)
 
-All brainstorming planning agents for Flutter projects MUST use:
+For Flutter projects, apply this model assignment:
 
-```
-model: opus
-```
+- **Planning agents** (approach proposals, architecture synthesis, design review): `model: opus`
+- **Research agent** (pub.dev lookup, Context7, package selection): `model: sonnet`
 
-This applies to: approach proposal agents, architecture synthesis agents, design review agents. The research agent uses `model: sonnet` (fast lookup, not reasoning-heavy).
+Do not use the default session model for planning. Pass `model: opus` explicitly when dispatching planning sub-agents via the Agent tool.
 
 ## The Process
 
