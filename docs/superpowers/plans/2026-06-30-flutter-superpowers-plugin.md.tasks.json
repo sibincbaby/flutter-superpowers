@@ -4,46 +4,46 @@
     {
       "id": 3,
       "subject": "Task 1: Create flutter-research-agent shared prompt",
-      "status": "pending",
+      "status": "completed",
       "description": "**Goal:** Create `skills/shared/flutter-research-agent.md` — reusable sub-agent prompt for fetching current Flutter package data from pub.dev and Context7.\n\n**Files:**\n- Create: `skills/shared/flutter-research-agent.md`\n\n**Acceptance Criteria:**\n- [ ] File exists at `skills/shared/flutter-research-agent.md`\n- [ ] Contains input contract (packages / categories)\n- [ ] Instructs use of `mcp__plugin_vgv-ai-flutter-plugin_dart__pub_dev_search`\n- [ ] Instructs use of Context7 MCP tools\n- [ ] Flags packages not updated in 12+ months as maintenance risk\n- [ ] Defines structured JSON output schema\n\n**Verify:** `grep -c \"pub_dev_search\\|Context7\\|maintenanceRisk\" skills/shared/flutter-research-agent.md` → output >= 3\n\n```json:metadata\n{\"files\": [\"skills/shared/flutter-research-agent.md\"], \"verifyCommand\": \"grep -c 'pub_dev_search\\\\|Context7\\\\|maintenanceRisk' skills/shared/flutter-research-agent.md\", \"acceptanceCriteria\": [\"File exists\", \"pub_dev_search referenced\", \"Context7 referenced\", \"maintenanceRisk in output schema\"], \"modelTier\": \"mechanical\"}\n```"
     },
     {
       "id": 4,
       "subject": "Task 2: Create flutter-ideate skill",
-      "status": "pending",
+      "status": "in_progress",
       "blockedBy": [3],
       "description": "**Goal:** Create `skills/flutter-ideate/SKILL.md` — triggers before brainstorming, runs market research and feasibility analysis.\n\n**Files:**\n- Create: `skills/flutter-ideate/SKILL.md`\n\n**Acceptance Criteria:**\n- [ ] Frontmatter present\n- [ ] Idea intake step\n- [ ] Market research agent with model: sonnet\n- [ ] Package landscape agent using flutter-research-agent\n- [ ] Opus synthesis agent\n- [ ] Technical feasibility report\n- [ ] Presents report before brainstorming\n\n**Verify:** `grep -c \"model: opus\\|model: sonnet\\|feasibility\\|flutter-research-agent\" skills/flutter-ideate/SKILL.md` → output >= 4\n\n```json:metadata\n{\"files\": [\"skills/flutter-ideate/SKILL.md\"], \"verifyCommand\": \"grep -c 'model: opus\\\\|model: sonnet\\\\|feasibility\\\\|flutter-research-agent' skills/flutter-ideate/SKILL.md\", \"acceptanceCriteria\": [\"Frontmatter present\", \"model: opus for synthesis\", \"model: sonnet for research\", \"feasibility section present\"], \"modelTier\": \"standard\"}\n```"
     },
     {
       "id": 5,
       "subject": "Task 3: Create flutter-setup skill",
-      "status": "pending",
+      "status": "in_progress",
       "blockedBy": [3],
       "description": "**Goal:** Create `skills/flutter-setup/SKILL.md` — scaffolds a production-ready Flutter project covering all 13 setup categories.\n\n**Files:**\n- Create: `skills/flutter-setup/SKILL.md`\n\n**Acceptance Criteria:**\n- [ ] All 13 categories: git, code quality, structure, CI/CD, testing, security, deps, release, observability, docs, legal\n- [ ] Research step runs first\n- [ ] Single initial commit step\n\n**Verify:** `grep -c \"analysis_options\\|GitHub Actions\\|CHANGELOG\\|PRIVACY\\|flutter analyze\" skills/flutter-setup/SKILL.md` → output >= 5\n\n```json:metadata\n{\"files\": [\"skills/flutter-setup/SKILL.md\"], \"verifyCommand\": \"grep -c 'analysis_options\\\\|GitHub Actions\\\\|CHANGELOG\\\\|PRIVACY\\\\|flutter analyze' skills/flutter-setup/SKILL.md\", \"acceptanceCriteria\": [\"All categories covered\", \"CI workflows included\", \"Legal files included\"], \"modelTier\": \"standard\"}\n```"
     },
     {
       "id": 6,
       "subject": "Task 4: Create flutter-release skill",
-      "status": "pending",
+      "status": "in_progress",
       "description": "**Goal:** Create `skills/flutter-release/SKILL.md` — guided release workflow.\n\n**Files:**\n- Create: `skills/flutter-release/SKILL.md`\n\n**Acceptance Criteria:**\n- [ ] Version bump, changelog, build check, tag, push\n- [ ] User confirmation before push\n- [ ] Post-release Unreleased section\n\n**Verify:** `grep -c \"pubspec.yaml\\|CHANGELOG\\|git tag\\|flutter build apk\\|Unreleased\" skills/flutter-release/SKILL.md` → output >= 5\n\n```json:metadata\n{\"files\": [\"skills/flutter-release/SKILL.md\"], \"verifyCommand\": \"grep -c 'pubspec.yaml\\\\|CHANGELOG\\\\|git tag\\\\|flutter build apk\\\\|Unreleased' skills/flutter-release/SKILL.md\", \"acceptanceCriteria\": [\"Version bump step\", \"Build verification before tag\", \"Annotated tag creation\"], \"modelTier\": \"mechanical\"}\n```"
     },
     {
       "id": 7,
       "subject": "Task 5: Modify brainstorming skill",
-      "status": "pending",
+      "status": "completed",
       "blockedBy": [3],
       "description": "**Goal:** Add Flutter research step and Opus routing note to `skills/brainstorming/SKILL.md`.\n\n**Files:**\n- Modify: `skills/brainstorming/SKILL.md`\n\n**Acceptance Criteria:**\n- [ ] Flutter Research Step section added\n- [ ] Reads pubspec.yaml for existing projects\n- [ ] Dispatches Sonnet research agent\n- [ ] Model Routing section specifying opus\n\n**Verify:** `grep -c \"flutter-research-agent\\|model: opus\\|pubspec.yaml\" skills/brainstorming/SKILL.md` → output >= 3\n\n```json:metadata\n{\"files\": [\"skills/brainstorming/SKILL.md\"], \"verifyCommand\": \"grep -c 'flutter-research-agent\\\\|model: opus\\\\|pubspec.yaml' skills/brainstorming/SKILL.md\", \"acceptanceCriteria\": [\"Flutter Research Step present\", \"model: opus specified\", \"pubspec.yaml read step present\"], \"modelTier\": \"mechanical\"}\n```"
     },
     {
       "id": 8,
       "subject": "Task 6: Modify writing-plans skill",
-      "status": "pending",
+      "status": "completed",
       "description": "**Goal:** Add Opus routing and Flutter plan header to `skills/writing-plans/SKILL.md`.\n\n**Files:**\n- Modify: `skills/writing-plans/SKILL.md`\n\n**Acceptance Criteria:**\n- [ ] Model Routing section with opus\n- [ ] Flutter plan header with SDK versions, packages, build_runner, platform notes\n\n**Verify:** `grep -c \"model: opus\\|Flutter SDK\\|build_runner\\|platform notes\" skills/writing-plans/SKILL.md` → output >= 4\n\n```json:metadata\n{\"files\": [\"skills/writing-plans/SKILL.md\"], \"verifyCommand\": \"grep -c 'model: opus\\\\|Flutter SDK\\\\|build_runner\\\\|platform notes' skills/writing-plans/SKILL.md\", \"acceptanceCriteria\": [\"Model Routing section present\", \"Flutter header template present\", \"build_runner command included\"], \"modelTier\": \"mechanical\"}\n```"
     },
     {
       "id": 9,
       "subject": "Task 7: Modify subagent-driven-development skill",
-      "status": "pending",
+      "status": "in_progress",
       "description": "**Goal:** Replace advisory model prose with explicit routing table and add Flutter quality checks to implementer and quality reviewer prompts.\n\n**Files:**\n- Modify: `skills/subagent-driven-development/SKILL.md`\n- Modify: `skills/subagent-driven-development/implementer-prompt.md`\n- Modify: `skills/subagent-driven-development/code-quality-reviewer-prompt.md`\n\n**Acceptance Criteria:**\n- [ ] Explicit routing table: implementer→sonnet, quality-reviewer→opus\n- [ ] flutter analyze + flutter test in implementer prompt\n- [ ] Riverpod/async/dispose checks in quality reviewer\n\n**Verify:** `grep -c \"model: sonnet\\|model: opus\\|flutter analyze\\|Riverpod\\|dispose\" skills/subagent-driven-development/SKILL.md` → output >= 5\n\n```json:metadata\n{\"files\": [\"skills/subagent-driven-development/SKILL.md\", \"skills/subagent-driven-development/implementer-prompt.md\", \"skills/subagent-driven-development/code-quality-reviewer-prompt.md\"], \"verifyCommand\": \"grep -c 'model: sonnet\\\\|model: opus' skills/subagent-driven-development/SKILL.md\", \"acceptanceCriteria\": [\"Explicit routing table present\", \"Flutter analyze in implementer prompt\", \"Riverpod checks in quality reviewer\"], \"modelTier\": \"standard\"}\n```"
     },
     {
